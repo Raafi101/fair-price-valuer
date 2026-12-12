@@ -1,0 +1,2 @@
+import {fundamentals,validSymbol} from '../../../lib/providers';
+export async function GET(request:Request){try{const p=new URL(request.url).searchParams;return Response.json(await fundamentals(validSymbol(p.get('symbol')??'META'),p.get('cik')??undefined),{headers:{'Cache-Control':'no-store'}});}catch(e){return Response.json({error:e instanceof Error?e.message:'Financial statements unavailable'},{status:502});}}
